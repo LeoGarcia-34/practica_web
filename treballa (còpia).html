@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treballa amb nosaltres - Mobles Gilabert</title>
+    <!-- Enllaç al fitxer CSS extern on has de posar els estils anteriors -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Mobles Gilabert: Cap a la Indústria 4.0</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inici (AS-IS)</a></li>
+            <li><a href="digitalitzacio.html">Digitalització</a></li>
+            <li><a href="transformacio.html">Sistema 4.0 (TO-BE)</a></li>
+            <li><a href="treballa.html" style="text-decoration: underline;">Treballa amb nosaltres</a></li>
+        </ul>
+    </nav>
+
+    <main class="container-rrhh">
+        <section>
+            <h2>Vols formar part de la nostra transformació?</h2>
+            <p>A Mobles Gilabert estem passant d'un model artesanal a la <strong>Fusteria 4.0</strong>. Busquem professionals que vulguin ajudar-nos a eliminar els punts crítics de la producció tradicional mitjançant l'ús de tecnologia punta.</p>
+        </section>
+
+        <div id="missatgeError" class="error-msg"></div>
+
+        <!-- Formulari de Candidatura Protegit -->
+        <form id="formulariRRHH" action="https://httpbin.org/post" method="post">
+            
+            <div class="form-group">
+                <label for="nom">Nom i Cognoms:</label>
+                <input type="text" id="nom" name="nom" placeholder="Escriu el teu nom complet" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correu Electrònic:</label>
+                <input type="email" id="email" name="email" placeholder="correu@exemple.cat" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefon">Telèfon (9 dígits):</label>
+                <!-- oninput: Elimina qualsevol cosa que no sigui un número a l'instant -->
+                <input type="tel" id="telefon" name="telefon" placeholder="600000000" maxlength="9" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
+            </div>
+
+            <div class="form-group">
+                <label for="area">Àrea d'especialització:</label>
+                <select id="area" name="area" required>
+                    <option value="">-- Selecciona una àrea --</option>
+                    <option value="disseny">Disseny CAD/CAM (Optimització de talls)</option>
+                    <option value="produccio">Operari de Maquinària CNC</option>
+                    <option value="logistica">Logística i Traçabilitat Digital</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Disponibilitat immediata:</label>
+                <div class="radio-check-group">
+                    <input type="radio" id="disp_si" name="disponibilitat" value="si" checked>
+                    <label for="disp_si">Sí</label>
+                    <input type="radio" id="disp_no" name="disponibilitat" value="no">
+                    <label for="disp_no">No</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="experiencia">Explica'ns la teva experiència en fusteria o tecnologia:</label>
+                <textarea id="experiencia" name="experiencia" rows="4" placeholder="Com pots ajudar-nos a reduir el desperdici de material?"></textarea>
+            </div>
+
+            <div class="radio-check-group">
+                <input type="checkbox" id="lopd" name="lopd" required>
+                <label for="lopd">Accepto la política de privacitat i el tractament de dades segons el RGPD.</label>
+            </div>
+
+            <button type="submit">Enviar Sol·licitud</button>
+        </form>
+
+        <section class="legal-notice">
+            <h3>Clàusula de Protecció de Dades (RGPD/LOPDGDD)</h3>
+            <p><strong>Responsable:</strong> Mobles Gilabert Tradició S.L. <strong>Finalitat:</strong> Gestió del procés de selecció de personal. <strong>Dret:</strong> Pots accedir, rectificar o suprimir les teves dades. No demanem dades excessives per garantir la teva privacitat en aquesta fase inicial.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Projecte de Transformació Digital - Fustes Gilabert</p>
+    </footer>
+
+    <script>
+        document.getElementById('formulariRRHH').onsubmit = function(e) {
+            const nom = document.getElementById('nom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telefon = document.getElementById('telefon').value.trim();
+            const area = document.getElementById('area').value;
+            const lopd = document.getElementById('lopd').checked;
+            const errorDiv = document.getElementById('missatgeError');
+            
+            let errors = [];
+
+            /**
+             * SEGURETAT: Funció per netejar injeccions i caràcters perillosos.
+             * Filtrem: < > " ' ; % ( ) & +
+             */
+            const esSegur = (text) => !(/[<>\"\'%;()&+]/g.test(text));
+
+            // Validació NOM
+            if (nom === "" || !esSegur(nom)) {
+                errors.push("El nom és obligatori i no pot contenir caràcters especials.");
+            }
+
+            // Validació EMAIL (Format i Seguretat)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errors.push("El format del correu electrònic no és correcte.");
+            } else if (!esSegur(email)) {
+                errors.push("El correu electrònic conté caràcters prohibits.");
+            }
+
+            // Validació TELÈFON (Estricta: Només números i exactament 9 dígits)
+            const telRegex = /^\d{9}$/;
+            if (telefon === "") {
+                errors.push("El telèfon és obligatori.");
+            } else if (!telRegex.test(telefon)) {
+                errors.push("El telèfon ha de tenir exactament 9 números (sense lletres ni símbols).");
+            }
+
+            // Validació ÀREA
+            if (area === "") {
+                errors.push("Has de seleccionar una àrea d'especialització.");
+            }
+
+            // Validació LOPD
+            if (!lopd) {
+                errors.push("Has d'acceptar la clàusula de protecció de dades.");
+            }
+
+            // Gestió d'errors
+            if (errors.length > 0) {
+                e.preventDefault();
+                errorDiv.style.display = "block";
+                errorDiv.innerHTML = "<strong>S'han trobat errors de validació:</strong><ul>" + 
+                                     errors.map(err => `<li>${err}</li>`).join("") + "</ul>";
+                window.scrollTo(0, 0);
+            }
+        };
+    </script>
+</body>
+</html>
